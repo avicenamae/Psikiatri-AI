@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PsikiatriAI — Sistem Diagnostik Psikiatri Berbantuan AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <div class="brand-icon"><i class="fa-solid fa-brain"></i></div>
+      <span class="brand-name">PsikiatriAI</span>
+    </div>
+    <div class="nav-links">
+      <a href="#fitur">Fitur</a>
+      <a href="#cara-kerja">Cara Kerja</a>
+      <a href="#app">Aplikasi</a>
+    </div>
+    <a href="#app" class="nav-cta">Mulai Pemeriksaan</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#fitur">Fitur</a>
+    <a href="#cara-kerja">Cara Kerja</a>
+    <a href="#app">Aplikasi</a>
+    <a href="#app" class="mobile-cta">Mulai Pemeriksaan</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="badge-dot"></span> Berbasis PPDGJ-III &amp; DSM-5</div>
+    <h1 class="hero-title">Pemeriksaan Status<br><em>Psikiatri</em> Berbantuan AI</h1>
+    <p class="hero-sub">Sistem diagnostik klinis yang membantu psikiater dan dokter jiwa mengisi formulir status psikiatri secara akurat dan efisien menggunakan kecerdasan buatan.</p>
+    <div class="hero-actions">
+      <a href="#app" class="btn-hero-primary">Buka Aplikasi <i class="fa-solid fa-arrow-right"></i></a>
+      <a href="#cara-kerja" class="btn-hero-secondary">Pelajari Cara Kerja</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-num">7</span><span class="stat-label">Bagian Pemeriksaan</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat-item"><span class="stat-num">5</span><span class="stat-label">Axis Diagnostik</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat-item"><span class="stat-num">AI</span><span class="stat-label">Berbantuan Claude</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="card-mockup">
+      <div class="card-header-mock">
+        <div class="card-dots"><span></span><span></span><span></span></div>
+        <span class="card-title-mock">Status Psikiatri — Pasien</span>
+        <span class="ai-status-mock"><i class="fa-solid fa-circle"></i> AI Aktif</span>
+      </div>
+      <div class="card-body-mock">
+        <div class="mock-field" style="animation-delay:0.1s">
+          <span class="mock-label">Kesan Umum</span>
+          <div class="mock-input typing-anim" id="mock1">Pasien tampak sesuai usia, perawatan diri baik...</div>
+        </div>
+        <div class="mock-field" style="animation-delay:0.2s">
+          <span class="mock-label">Mood</span>
+          <div class="mock-input typing-anim" id="mock2">Disforik</div>
+        </div>
+        <div class="mock-field" style="animation-delay:0.3s">
+          <span class="mock-label">Afek</span>
+          <div class="mock-input typing-anim" id="mock3">Tumpul, tidak serasi</div>
+        </div>
+        <div class="mock-row">
+          <div class="mock-field half" style="animation-delay:0.4s">
+            <span class="mock-label">Axis I</span>
+            <div class="mock-input typing-anim" id="mock4">F20.0 Skizofrenia Paranoid</div>
+          </div>
+          <div class="mock-field half" style="animation-delay:0.5s">
+            <span class="mock-label">GAF Score</span>
+            <div class="mock-input typing-anim gaf" id="mock5">45</div>
+          </div>
+        </div>
+        <div class="mock-ai-bar">
+          <i class="fa-solid fa-sparkles"></i>
+          <span>AI mengisi 24 field berdasarkan anamnesis...</span>
+          <div class="mock-progress"><div class="mock-progress-fill"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FITUR -->
+<section class="features" id="fitur">
+  <div class="container">
+    <div class="section-label">Keunggulan Sistem</div>
+    <h2 class="section-title">Dirancang untuk Klinisi Psikiatri</h2>
+    <p class="section-sub">Alat bantu diagnostik yang memahami terminologi dan standar klinis psikiatri Indonesia.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon blue"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+        <h3>Isi Otomatis dengan AI</h3>
+        <p>Deskripsikan pasien dalam bahasa natural — AI mengisi seluruh formulir status psikiatri secara real-time dengan efek pengetikan klinis.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon teal"><i class="fa-solid fa-layer-group"></i></div>
+        <h3>Diagnosis Multiaksial PPDGJ-III</h3>
+        <p>Generasi otomatis Axis I–V berdasarkan temuan klinis, lengkap dengan kode F dan penilaian GAF Scale.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon purple"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3>Privasi Data Terjamin</h3>
+        <p>Data pasien tidak tersimpan di server manapun. Semua pemrosesan bersifat stateless — aman untuk data medis sensitif.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon amber"><i class="fa-solid fa-file-medical"></i></div>
+        <h3>Ekspor Laporan Lengkap</h3>
+        <p>Buat laporan naratif psikiatri yang siap ditempel ke rekam medis, atau ekspor dalam format teks terstruktur.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon coral"><i class="fa-solid fa-list-check"></i></div>
+        <h3>Diagnosis Banding AI</h3>
+        <p>Sistem menyarankan diagnosis banding yang relevan berdasarkan keseluruhan gambaran klinis pasien.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon green"><i class="fa-solid fa-bolt"></i></div>
+        <h3>Template Cepat</h3>
+        <p>Chip saran cepat untuk skenario umum: psikosis akut, depresi berat, mania, ansietas — langsung mengisi formulir.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARA KERJA -->
+<section class="how-it-works" id="cara-kerja">
+  <div class="container">
+    <div class="section-label">Alur Penggunaan</div>
+    <h2 class="section-title">Tiga Langkah Mudah</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <h3>Masukkan Anamnesis</h3>
+          <p>Ketik deskripsi singkat pasien — keluhan utama, riwayat, dan perilaku yang diamati. Tidak perlu format khusus.</p>
+        </div>
+      </div>
+      <div class="step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <h3>AI Menganalisis</h3>
+          <p>Model AI psikiatri mengisi seluruh 35+ field formulir secara otomatis — dari deskripsi umum hingga Axis V.</p>
+        </div>
+      </div>
+      <div class="step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <h3>Tinjau &amp; Ekspor</h3>
+          <p>Periksa hasil, lakukan koreksi manual jika diperlukan, lalu buat laporan atau ekspor ke rekam medis.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISCLAIMER -->
+<div class="disclaimer-bar">
+  <div class="container">
+    <i class="fa-solid fa-triangle-exclamation"></i>
+    <span><strong>Perhatian Klinis:</strong> Sistem ini adalah alat bantu diagnostik. Keputusan klinis tetap sepenuhnya menjadi tanggung jawab dokter/psikiater yang memeriksa. Tidak menggantikan penilaian profesional medis.</span>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<section class="app-section" id="app">
+  <div class="app-header-bar">
+    <div class="container">
+      <div class="app-header-inner">
+        <div class="app-title-group">
+          <i class="fa-solid fa-brain"></i>
+          <div>
+            <div class="app-title">Pemeriksaan Status Psikiatri</div>
+            <div class="app-subtitle">Sistem Diagnostik Berbantuan AI · PPDGJ-III</div>
+          </div>
+        </div>
+        <div class="app-badges">
+          <span class="badge-ai"><span class="badge-dot"></span> AI Aktif</span>
+          <span class="badge-secure"><i class="fa-solid fa-lock"></i> Data Lokal</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-layout">
+    <!-- SIDEBAR -->
+    <aside class="app-sidebar">
+      <div class="sidebar-section-label">Pemeriksaan</div>
+      <a class="sidebar-item active" onclick="navTo('s1',this)" href="#s1"><i class="fa-solid fa-user-circle"></i> Deskripsi Umum</a>
+      <a class="sidebar-item" onclick="navTo('s2',this)" href="#s2"><i class="fa-solid fa-comment-dots"></i> Proses Berpikir</a>
+      <a class="sidebar-item" onclick="navTo('s3',this)" href="#s3"><i class="fa-solid fa-eye"></i> Persepsi</a>
+      <a class="sidebar-item" onclick="navTo('s4',this)" href="#s4"><i class="fa-solid fa-stethoscope"></i> Status Internistik</a>
+      <a class="sidebar-item" onclick="navTo('s5',this)" href="#s5"><i class="fa-solid fa-heart-pulse"></i> Pemeriksaan Fisik</a>
+      <div class="sidebar-section-label">Diagnosis</div>
+      <a class="sidebar-item" onclick="navTo('s6',this)" href="#s6"><i class="fa-solid fa-list"></i> Diagnosis Banding</a>
+      <a class="sidebar-item" onclick="navTo('s7',this)" href="#s7"><i class="fa-solid fa-layer-group"></i> Multiaksial PPDGJ</a>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-progress">
+        <div class="progress-label"><span>Kelengkapan</span><span id="progressPct">0%</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </aside>
+
+    <!-- FORM MAIN -->
+    <main class="app-main" id="appMain">
+
+      <!-- SECTION 1 -->
+      <div class="form-card" id="s1">
+        <div class="form-card-header">
+          <div class="form-card-title"><span class="sec-num">1</span><i class="fa-solid fa-user-circle"></i> Status Psikiatri — Deskripsi Umum</div>
+          <button class="ai-fill-btn" onclick="fillSection('s1')"><i class="fa-solid fa-wand-magic-sparkles"></i> Isi dengan AI</button>
+        </div>
+        <div class="form-card-body">
+          <div class="field-row">
+            <label class="field-label">Kesan umum</label>
+            <div class="field-wrap"><input id="kesan_umum" type="text" placeholder="Deskripsi kesan umum pasien..."></div>
+          </div>
+          <div class="form-divider"></div>
+          <div class="field-row">
+            <label class="field-label">Komunikasi</label>
+            <div class="field-wrap"><input id="komunikasi" type="text" placeholder="Cara pasien berkomunikasi..."></div>
+          </div>
+          <div class="field-row">
+            <label class="field-label">Kesadaran</label>
+            <div class="field-wrap">
+              <select id="kesadaran">
+                <option value="">— Pilih —</option>
+                <option>Compos mentis</option>
+                <option>Apatis</option>
+                <option>Somnolen</option>
+                <option>Sopor</option>
+                <option>Koma</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <label class="field-label">Kemauan / Psikomotor</label>
+            <div class="field-wrap"><input id="psikomotor" type="text" placeholder="Deskripsi psikomotor..."></div>
+          </div>
+          <div class="form-divider"></div>
+          <div class="subsec-label">Mood dan Afek</div>
+          <div class="field-row">
+            <label class="field-label">Mood</label>
+            <div class="field-wrap"><input id="mood" type="text" placeholder="Suasana hati pasien..."></div>
+          </div>
+          <div class="field-row">
+            <label class="field-label">Afek</label>
+            <div class="field-wrap"><input id="afek" type="text" placeholder="Ekspresi afektif..."></div>
+          </div>
+          <div class="form-divider"></div>
+          <div class="subsec-label">Orientasi</div>
+          <div class="field-row">
+            <label class="field-label">Waktu</label>
+            <div class="field-wrap"><input id="ori_waktu" type="text" placeholder="Orientasi waktu..."></div>
+          </div>
+          <div class="field-row">
+            <label class="field-label">Tempat</label>
+            <div class="field-wrap"><input id="ori_tempat" type="text" placeholder="Orientasi tempat..."></div>
+          </div>
+          <div class="field-row">
+            <label class="field-label">Orang</label>
+            <div class="field-wrap"><input id="ori_orang" type="text" placeholder="Orientasi terhadap orang..."></div>
+          </div>
+          <div class="form-divider"></div>
+          <div class="subsec-label">Daya Ingat</div>
+          <div class="field-grid-2">
+            <div class="field-col">
+              <label class="field-label-sm">Jangka segera</label>
+              <input id="ingat_segera" type="text" placeholder="...">
+            </div>
+            <div class="field-col">
+              <label class="field-label-sm">Jangka pendek</label>
+              <input id="ingat_pendek" type="text" placeholder="...">
+            </div>
+            <div class="field-col">
+              <label class="field-label-sm">Jangka menengah</label>
+              <input id="ingat_menengah" type="text" placeholder="...">
+            </div>
+            <div class="field-col">
+              <label class="field-label-sm">Jangka panjang</label>
+              <input id="ingat_panjang" type="text" placeholder="...">
+            </div>
+          </div>
+          <div class="form-divider"></div>
+          <div class="field-row">
+            <label class="field-label">Intelegensi</label>
+            <div class="field-wrap"><input id="intelegensi" type="text" placeholder="Estimasi tingkat intelegensi..."></div>
+          </div>
+          <div class="field-row">
+            <label class="field-label">Tilikan</label>
+            <div class="field-wrap">
+              <select id="tilikan">
+                <option value="">— Pilih —</option>
+                <option>Tilikan 1 — Menyangkal sakit</option>
+                <option>Tilikan 2 — Ambivalen terhadap penyakitnya</option>
+                <option>Tilikan 3 — Menyalahkan faktor luar</option>
+                <option>Tilikan 4 — Sadar tapi tidak paham</option>
+                <option>Tilikan 5 — Sadar dan paham</option>
+                <option>Tilikan 6 — Pengenalan penuh</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2 -->
+      <div class="form-card" id="s2">
+        <div class="form-card-header">
+          <div class="form-card-title"><span class="sec-num">2</span><i class="fa-solid fa-comment-dots"></i> Proses Berpikir</div>
+          <button class="ai-fill-btn" onclick="fillSection('s2')"><i class="fa-solid fa-wand-magic-sparkles"></i> Isi dengan AI</button>
+        </div>
+        <div class="form-card-body">
+          <div class="field-row">
+            <label class="field-label">Bentuk pikir</label>
+            <div class="field-wrap"><input id="bentuk" type="text" placeholder="Realistik / non-realistik / dereistik..."></div>
+          </div>
+          <div class="field-row">
+            <label class="field-label">Arus pikir</label>
+            <div class="field-wrap"><input id="arus" type="text" placeholder="Flight of ideas / retardasi / sirkumstansial..."></div>
+          </div>
+          <div class="field-row">
+            <label class="field-label">Isi pikir</label>
+            <div class="field-wrap"><textarea id="isi" rows="3" placeholder="Waham, obsesi, preokupasi, fobia..."></textarea></div>
+          </div>
+          <div class="form-divider"></div>
+          <div class="toggle-row">
+            <div class="toggle-label">Ide membunuh</div>
+            <div class="toggle-group">
+              <button class="toggle-btn neg active" id="toggle_bunuh_orang_neg" onclick="setToggle('bunuh_orang', false)"><i class="fa-solid fa-minus"></i> Tidak ada</button>
+              <button class="toggle-btn pos" id="toggle_bunuh_orang_pos" onclick="setToggle('bunuh_orang', true)"><i class="fa-solid fa-plus"></i> Ada</button>
+            </div>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-label">Ide bunuh diri</div>
+            <div class="toggle-group">
+              <button class="toggle-btn neg active" id="toggle_bunuh_diri_neg" onclick="setToggle('bunuh_diri', false)"><i class="fa-solid fa-minus"></i> Tidak ada</button>
+              <button class="toggle-btn pos" id="toggle_bunuh_diri_pos" onclick="setToggle('bunuh_diri', true)"><i class="fa-solid fa-plus"></i> Ada</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3 -->
+      <div class="form-card" id="s3">
+        <div class="form-card-header">
+          <div class="form-card-title"><span class="sec-num">3</span><i class="fa-solid fa-eye"></i> Persepsi</div>
+          <button class="ai-fill-btn" onclick="fillSection('s3')"><i class="fa-solid fa-wand-magic-sparkles"></i> Isi dengan AI</button>
+        </div>
+        <div class="form-card-body">
+          <div class="field-row">
+            <label class="field-label">Halusinasi visual / pembauan / suara</label>
+            <div class="field-wrap"><textarea id="hal_visual" rows="2" placeholder="Deskripsi halusinasi visual, pembauan, suara..."></textarea></div>
+          </div>
+          <div class="field-row">
+            <label class="field-label">Halusinasi auditorik</label>
+            <div class="field-wrap"><input id="hal_auditorik" type="text" placeholder="Halusinasi pendengaran..."></div>
+          </div>
+          <div class="field-row">
+            <label class="field-label">Pembauan</label>
+            <div class="field-wrap"><input id="pembauan" type="text" placeholder="Gangguan pembauan..."></div>
+          </div>
+          <div class="field-row">
+            <label class="field-label">Ilusi</label>
+            <div class="field-wrap"><input id="ilusi" type="text" placeholder="Ilusi yang dialami pasien..."></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 4 -->
+      <div class="form-card" id="s4">
+        <div class="form-card-header">
+          <div class="form-card-title"><span class="sec-num">4</span><i class="fa-solid fa-stethoscope"></i> Status Internistik</div>
+          <button class="ai-fill-btn" onclick="fillSection('s4')"><i class="fa-solid fa-wand-magic-sparkles"></i> Isi dengan AI</button>
+        </div>
+        <div class="form-card-body">
+          <div class="field-row">
+            <label class="field-label">Keadaan umum</label>
+            <div class="field-wrap"><input id="ku" type="text" placeholder="Keadaan umum pasien..."></div>
+          </div>
+          <div class="field-row">
+            <label class="field-label">Kesadaran</label>
+            <div class="field-wrap"><input id="kes_internistik" type="text" placeholder="GCS / tingkat kesadaran..."></div>
+          </div>
+          <div class="form-divider"></div>
+          <div class="subsec-label">Tanda Vital</div>
+          <div class="vitals-grid">
+            <div class="vital-card">
+              <div class="vital-icon"><i class="fa-solid fa-heart"></i></div>
+              <label>Tekanan Darah</label>
+              <input id="td" type="text" placeholder="120/80 mmHg">
+            </div>
+            <div class="vital-card">
+              <div class="vital-icon"><i class="fa-solid fa-wave-square"></i></div>
+              <label>Nadi</label>
+              <input id="nadi" type="text" placeholder="80 x/menit">
+            </div>
+            <div class="vital-card">
+              <div class="vital-icon"><i class="fa-solid fa-wind"></i></div>
+              <label>Frekuensi Napas</label>
+              <input id="rr" type="text" placeholder="20 x/menit">
+            </div>
+            <div class="vital-card">
+              <div class="vital-icon"><i class="fa-solid fa-temperature-half"></i></div>
+              <label>Suhu</label>
+              <input id="suhu" type="text" placeholder="36.5 °C">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 5 -->
+      <div class="form-card" id="s5">
+        <div class="form-card-header">
+          <div class="form-card-title"><span class="sec-num">5</span><i class="fa-solid fa-heart-pulse"></i> Pemeriksaan Fisik &amp; Penunjang</div>
+          <button class="ai-fill-btn" onclick="fillSection('s5')"><i class="fa-solid fa-wand-magic-sparkles"></i> Isi dengan AI</button>
+        </div>
+        <div class="form-card-body">
+          <div class="field-row">
+            <label class="field-label">Kepala dan Leher</label>
+            <div class="field-wrap"><input id="kepala" type="text" placeholder="Temuan kepala dan leher..."></div>
+          </div>
+          <div class="field-row">
+            <label class="field-label">Thorax</label>
+            <div class="field-wrap"><input id="thorax" type="text" placeholder="Temuan thorax..."></div>
+          </div>
+          <div class="field-row">
+            <label class="field-label">Abdomen</label>
+            <div class="field-wrap"><input id="abdomen" type="text" placeholder="Temuan abdomen..."></div>
+          </div>
+          <div class="field-row">
+            <label class="field-label">Ekstremitas</label>
+            <div class="field-wrap"><input id="ekstremitas" type="text" placeholder="Temuan ekstremitas..."></div>
+          </div>
+          <div class="form-divider"></div>
+          <div class="field-row">
+            <label class="field-label">Pemeriksaan penunjang</label>
+            <div class="field-wrap"><textarea id="penunjang" rows="2" placeholder="Lab, EEG, CT-scan, MRI, dll..."></textarea></div>
+          </div>
+          <div class="field-row">
+            <label class="field-label">Pemeriksaan psikologik</label>
+            <div class="field-wrap"><textarea id="psikologik" rows="2" placeholder="MMPI, Rorschach, WAIS, MINI, PANSS, dll..."></textarea></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 6 -->
+      <div class="form-card" id="s6">
+        <div class="form-card-header">
+          <div class="form-card-title"><span class="sec-num">6</span><i class="fa-solid fa-list"></i> Diagnosis Banding</div>
+          <button class="ai-fill-btn" onclick="fillSection('s6')"><i class="fa-solid fa-wand-magic-sparkles"></i> Saran AI</button>
+        </div>
+        <div class="form-card-body">
+          <div class="field-wrap full">
+            <textarea id="diag_banding" rows="5" placeholder="1. F20.0 Skizofrenia Paranoid&#10;2. F25.0 Gangguan Skizoafektif tipe Manik&#10;3. F30.2 Mania dengan Gejala Psikotik&#10;..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 7 -->
+      <div class="form-card" id="s7">
+        <div class="form-card-header">
+          <div class="form-card-title"><span class="sec-num">7</span><i class="fa-solid fa-layer-group"></i> Diagnosis Multiaksial — PPDGJ III</div>
+          <button class="ai-fill-btn" onclick="fillSection('s7')"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate AI</button>
+        </div>
+        <div class="form-card-body">
+          <div class="axis-list">
+            <div class="axis-row">
+              <div class="axis-badge blue">I</div>
+              <div class="axis-info">
+                <div class="axis-name">Axis I</div>
+                <div class="axis-desc">Gangguan klinis utama</div>
+              </div>
+              <div class="field-wrap flex1"><input id="axis1" type="text" placeholder="F__ — Nama gangguan..."></div>
+            </div>
+            <div class="axis-row">
+              <div class="axis-badge teal">II</div>
+              <div class="axis-info">
+                <div class="axis-name">Axis II</div>
+                <div class="axis-desc">Gangguan kepribadian</div>
+              </div>
+              <div class="field-wrap flex1"><input id="axis2" type="text" placeholder="Gangguan kepribadian / retardasi mental..."></div>
+            </div>
+            <div class="axis-row">
+              <div class="axis-badge purple">III</div>
+              <div class="axis-info">
+                <div class="axis-name">Axis III</div>
+                <div class="axis-desc">Kondisi medis umum</div>
+              </div>
+              <div class="field-wrap flex1"><input id="axis3" type="text" placeholder="Kondisi medis yang relevan..."></div>
+            </div>
+            <div class="axis-row">
+              <div class="axis-badge amber">IV</div>
+              <div class="axis-info">
+                <div class="axis-name">Axis IV</div>
+                <div class="axis-desc">Masalah psikososial</div>
+              </div>
+              <div class="field-wrap flex1"><input id="axis4" type="text" placeholder="Masalah psikososial dan lingkungan..."></div>
+            </div>
+            <div class="axis-row gaf-row">
+              <div class="axis-badge coral">V</div>
+              <div class="axis-info">
+                <div class="axis-name">Axis V</div>
+                <div class="axis-desc">GAF Scale (0–100)</div>
+              </div>
+              <div class="field-wrap flex1 gaf-wrap">
+                <input id="axis5" type="number" min="0" max="100" placeholder="0–100">
+                <div class="gaf-label" id="gafLabel">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOOTER ACTIONS -->
+      <div class="form-actions">
+        <button class="btn-danger-sm" onclick="clearAll()"><i class="fa-solid fa-trash"></i> Kosongkan</button>
+        <button class="btn-secondary-sm" onclick="exportForm()"><i class="fa-solid fa-download"></i> Ekspor .txt</button>
+        <button class="btn-primary-lg" onclick="generateReport()" id="reportBtn">
+          <span class="spinner" id="reportSpinner"></span>
+          <i class="fa-solid fa-file-medical" id="reportIcon"></i> Buat Laporan Lengkap
+        </button>
+      </div>
+    </main>
+
+    <!-- AI PANEL -->
+    <aside class="ai-panel">
+      <div class="ai-panel-head">
+        <div class="ai-panel-title"><i class="fa-solid fa-robot"></i> Asisten Psikiatri AI</div>
+        <div class="ai-panel-sub">Deskripsikan pasien, AI mengisi formulir</div>
+      </div>
+      <div class="ai-input-area">
+        <textarea id="aiPrompt" placeholder="Contoh: Pasien laki-laki 30 tahun dibawa keluarga karena sering berbicara sendiri sejak 2 bulan. Mendengar suara-suara bisikan, curiga tetangga ingin mencelakai. Tidak mau makan, mandi, dan tidur terganggu..."></textarea>
+        <button id="askBtn" onclick="askAI()" class="ai-ask-btn">
+          <span class="spinner" id="aiSpinner"></span>
+          <i class="fa-solid fa-paper-plane" id="aiIcon"></i> Analisis &amp; Isi Formulir
+        </button>
+      </div>
+      <div class="quick-chips">
+        <div class="chips-label">Skenario Cepat</div>
+        <div class="chips-wrap">
+          <button class="chip" onclick="quickPrompt('Pasien dengan gejala psikosis akut, halusinasi auditorik, dan waham kejar')">Psikosis akut</button>
+          <button class="chip" onclick="quickPrompt('Pasien depresi berat dengan anhedonia, insomnia, dan ide bunuh diri pasif')">Depresi berat</button>
+          <button class="chip" onclick="quickPrompt('Pasien mania dengan hiperaktivitas, grandiositas, dan penurunan kebutuhan tidur')">Mania</button>
+          <button class="chip" onclick="quickPrompt('Pasien dengan gangguan kecemasan umum, khawatir berlebihan, gejala somatik')">Ansietas umum</button>
+          <button class="chip" onclick="quickPrompt('Pasien dengan gejala OCD, pikiran obsesif membersihkan, kompulsi mencuci tangan berulang')">OCD</button>
+        </div>
+      </div>
+      <div class="ai-log" id="aiLog">
+        <div class="log-entry system">
+          <div class="log-meta"><i class="fa-solid fa-circle-info"></i> Sistem</div>
+          <div class="log-text">Masukkan deskripsi pasien di atas, atau klik "Isi dengan AI" pada bagian yang ingin diisi otomatis.</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="brand-icon sm"><i class="fa-solid fa-brain"></i></div>
+        <span class="brand-name sm">PsikiatriAI</span>
+      </div>
+      <div class="footer-note">Alat bantu diagnostik untuk profesional medis · Bukan pengganti penilaian klinis</div>
+      <div class="footer-right">
+        <span>Bertenaga <strong>Claude AI</strong></span>
+        <span class="footer-dot">·</span>
+        <span id="footerClock"></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
